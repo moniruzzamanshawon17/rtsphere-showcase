@@ -1,0 +1,432 @@
+<title>RTSphere Platform</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#0A0C10;
+    --surface:#12161D;
+    --surface2:#1A2029;
+    --surface3:#1F2630;
+    --border:rgba(255,255,255,.09);
+    --border-strong:rgba(255,255,255,.16);
+    --ink:#ECEEF2;
+    --ink-dim:#8B94A3;
+    --ink-faint:#5B6472;
+    --accent:#FF5A3C;
+    --accent-ink:#2A0E07;
+    --accent-dim:rgba(255,90,60,.14);
+    --accent2:#3FD9BE;
+    --accent2-dim:rgba(63,217,190,.13);
+    --font-display:'Archivo',system-ui,sans-serif;
+    --font-body:'IBM Plex Sans',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono','SF Mono',ui-monospace,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-inline:20px;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:42px 42px;
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{max-width:1120px;margin-inline:auto;position:relative;z-index:1;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-0.01em;text-wrap:balance;margin:0;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent2);
+  }
+  section{padding-block:72px;}
+  @media (max-width:640px){ section{padding-block:48px;} body{padding-inline:16px;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:64px;
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:56px;
+  }
+  .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:20px;}
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,4.6rem);
+    line-height:0.98;
+    margin-top:14px;
+  }
+  .hero h1 span{color:var(--accent);}
+  .hero-sub{
+    max-width:640px;
+    font-size:17px;
+    color:var(--ink-dim);
+    font-weight:300;
+  }
+  .byline{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--ink-faint);
+  }
+  .byline b{color:var(--ink-dim);font-weight:500;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);
+    font-size:13px;font-weight:500;letter-spacing:.03em;
+    padding:12px 20px;
+    border-radius:3px;
+    text-decoration:none;
+    border:1px solid var(--border-strong);
+    transition:border-color .15s, background .15s;
+  }
+  .btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;}
+  .btn-primary:hover{background:#ff6f55;}
+  .btn-ghost{color:var(--ink-dim);}
+  .btn-ghost:hover{border-color:var(--ink-dim);color:var(--ink);}
+
+  .stat-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    margin-top:12px;
+  }
+  @media (max-width:760px){ .stat-strip{grid-template-columns:repeat(2,1fr);} }
+  .stat{background:var(--surface);padding:20px 18px;}
+  .stat .n{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:var(--accent2);font-variant-numeric:tabular-nums;}
+  .stat .l{margin-top:6px;font-size:12.5px;color:var(--ink-faint);line-height:1.35;}
+
+  /* ---------- Generic section heading ---------- */
+  .sec-head{margin-bottom:34px;max-width:680px;}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-top:10px;}
+  .sec-head p{color:var(--ink-dim);font-weight:300;margin-top:12px;font-size:15.5px;}
+
+  /* ---------- Overview ---------- */
+  .overview p{font-size:16.5px;color:var(--ink-dim);font-weight:300;max-width:760px;}
+  .overview strong{color:var(--ink);font-weight:500;}
+
+  /* ---------- What I built ---------- */
+  .build-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+  @media (max-width:760px){ .build-grid{grid-template-columns:1fr;} }
+  .build-card{background:var(--surface);padding:30px 28px;}
+  .build-card h3{font-size:19px;margin-bottom:12px;}
+  .build-card p{color:var(--ink-dim);font-size:14.5px;font-weight:300;}
+  .build-card .tag{display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--accent);background:var(--accent-dim);padding:4px 9px;border-radius:2px;margin-bottom:14px;}
+
+  /* ---------- Architecture diagram ---------- */
+  .arch{margin-top:46px;padding:34px 20px;border:1px dashed var(--border-strong);background:var(--surface);}
+  .arch-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .arch-box{
+    background:var(--surface2);border:1px solid var(--border-strong);
+    padding:16px 20px;text-align:center;min-width:150px;
+  }
+  .arch-box .al{font-family:var(--font-mono);font-size:13px;color:var(--ink);font-weight:500;}
+  .arch-box .as{font-size:11.5px;color:var(--ink-faint);margin-top:4px;}
+  .arch-arrow{color:var(--ink-faint);font-size:18px;font-family:var(--font-mono);}
+  .arch-down-wrap{display:flex;flex-direction:column;align-items:center;margin-top:10px;}
+  .arch-down{color:var(--ink-faint);font-size:18px;font-family:var(--font-mono);}
+  .arch-db{margin-top:4px;border-color:var(--accent2);color:var(--accent2);}
+  .arch-db .al{color:var(--accent2);}
+
+  /* ---------- Screenshots ---------- */
+  .shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:860px){ .shot-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .shot-grid{grid-template-columns:1fr;} }
+  .shot{border:1px solid var(--border);background:var(--surface);overflow:hidden;}
+  .shot img{width:100%;height:150px;object-fit:cover;object-position:center 14%;border-bottom:1px solid var(--border);}
+  .shot .cap{padding:12px 14px;font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);display:flex;justify-content:space-between;align-items:center;}
+  .shot .cap span.path{color:var(--ink-faint);}
+
+  /* ---------- Challenges ---------- */
+  .challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+  @media (max-width:820px){ .challenge-grid{grid-template-columns:1fr;} }
+  .challenge{background:var(--surface);padding:28px 26px;}
+  .challenge .tag{
+    display:inline-block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;
+    color:var(--accent2);background:var(--accent2-dim);padding:3px 8px;border-radius:2px;margin-bottom:14px;
+  }
+  .challenge h3{font-size:17px;margin-bottom:10px;font-weight:700;}
+  .challenge p{font-size:14px;color:var(--ink-dim);font-weight:300;}
+  .challenge .metric{font-family:var(--font-mono);color:var(--ink);background:var(--surface3);padding:1px 6px;border-radius:2px;font-size:13px;}
+
+  /* ---------- Role ---------- */
+  .role-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:8px;}
+  @media (max-width:640px){ .role-list{grid-template-columns:1fr;} }
+  .role-item{display:flex;gap:10px;align-items:baseline;font-size:14.5px;color:var(--ink-dim);font-weight:300;}
+  .role-item::before{content:"→";color:var(--accent);font-family:var(--font-mono);flex:none;}
+
+  /* ---------- Stack strip ---------- */
+  .stack{
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    padding-block:26px;
+    font-family:var(--font-mono);font-size:13px;color:var(--ink-faint);
+    display:flex;flex-wrap:wrap;gap:10px 0;
+  }
+  .stack b{color:var(--ink-dim);font-weight:500;}
+  .stack .sep{margin-inline:10px;color:var(--border-strong);}
+
+  /* ---------- Closing ---------- */
+  .closing{text-align:center;padding-block:80px;}
+  .closing h2{font-size:clamp(1.8rem,4vw,2.6rem);}
+  .closing p{color:var(--ink-dim);font-weight:300;margin-top:14px;max-width:460px;margin-inline:auto;}
+  .closing .cta-row{justify-content:center;margin-top:28px;}
+  .fill{color:var(--accent2);}
+
+  footer{
+    padding-block:28px;
+    border-top:1px solid var(--border);
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--ink-faint);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+</style>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">Case Study — Full-Stack Engineering</div>
+        <h1>RTSphere <span>Platform</span></h1>
+      </div>
+    </div>
+    <p class="hero-sub">
+      An e-commerce site and anti-counterfeit verification system for a real, operating
+      Bangladeshi distribution business — designed, built, tested, and shipped end-to-end.
+      Frontend, backend, database, infrastructure, SEO, and the production incidents that
+      came with all of it.
+    </p>
+    <div class="byline">Role: <b>Full-Stack Developer (Freelance)</b> — Moniruzzaman Shawon</div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://rtsphere.com" target="_blank" rel="noopener noreferrer">View Live Site ↗</a>
+      <a class="btn btn-ghost" href="#challenges">Jump to Engineering Challenges ↓</a>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><div class="n">12,000</div><div class="l">unique QR codes generated per batch</div></div>
+      <div class="stat"><div class="n">256-bit</div><div class="l">entropy per verification token</div></div>
+      <div class="stat"><div class="n">36×53mm</div><div class="l">print-card spec, held to the millimetre</div></div>
+      <div class="stat"><div class="n">330+</div><div class="l">automated tests across both systems</div></div>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section class="overview">
+    <div class="sec-head">
+      <div class="eyebrow">The Business</div>
+      <h2>Selling a product that gets counterfeited</h2>
+    </div>
+    <p>
+      <strong>Rahmans Trade Sphere (RTSphere)</strong> is Bangladesh's exclusive importer and
+      distributor of Maxima Racing Oils — engine lubricants, spare parts, and accessories for
+      motorcycles and automobiles, sold nationwide. Counterfeit lubricants are a real problem in
+      this market: a bottle that looks identical on the shelf can be diluted, relabeled, or
+      entirely fake. The platform had to do two jobs at once — sell the product, <em>and</em>
+      let a customer standing in a shop prove, in under a minute, that the bottle in their hand
+      is real.
+    </p>
+  </section>
+
+  <!-- WHAT I BUILT -->
+  <section class="build">
+    <div class="sec-head">
+      <div class="eyebrow">What I Built</div>
+      <h2>Two connected systems, one brand</h2>
+      <p>A public-facing storefront and a private verification/admin platform, talking to the same backend.</p>
+    </div>
+    <div class="build-grid">
+      <div class="build-card">
+        <span class="tag">CUSTOMER-FACING</span>
+        <h3>Marketing &amp; Verification Site</h3>
+        <p>
+          Server-rendered on Next.js 15 (App Router). CMS-backed content so copy, products, and
+          dealer locations update without a deploy. A live-map dealer locator, mobile-first
+          responsive layout, and a QR scan-to-verify flow built into the customer journey —
+          not bolted on as an afterthought.
+        </p>
+      </div>
+      <div class="build-card">
+        <span class="tag">OPERATIONS</span>
+        <h3>Verification &amp; Admin Platform</h3>
+        <p>
+          A Django REST API plus a separate React admin dashboard. Generates cryptographically
+          unique QR codes at scale, renders print-ready authentication labels to an exact
+          physical spec, flags fraud signals, and manages dealers and customer enquiries — all
+          gated behind two-factor authentication.
+        </p>
+      </div>
+    </div>
+
+    <div class="arch">
+      <div class="arch-row">
+        <div class="arch-box"><div class="al">Next.js 15 Site</div><div class="as">SSR · rtsphere.com</div></div>
+        <div class="arch-arrow">⇄</div>
+        <div class="arch-box"><div class="al">Django REST API</div><div class="as">QR · Auth · Content</div></div>
+        <div class="arch-arrow">⇄</div>
+        <div class="arch-box"><div class="al">React Admin</div><div class="as">Internal dashboard</div></div>
+      </div>
+      <div class="arch-down-wrap">
+        <div class="arch-down">↓</div>
+        <div class="arch-box arch-db"><div class="al">PostgreSQL (Neon)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="shots">
+    <div class="sec-head">
+      <div class="eyebrow">Live on rtsphere.com</div>
+      <h2>What it actually looks like</h2>
+    </div>
+    <div class="shot-grid">
+      <div class="shot"><img src="screenshots/home.jpg" alt="RTSphere homepage" loading="lazy"><div class="cap">Homepage <span class="path">/</span></div></div>
+      <div class="shot"><img src="screenshots/about.jpg" alt="RTSphere about page" loading="lazy"><div class="cap">About <span class="path">/about</span></div></div>
+      <div class="shot"><img src="screenshots/products.jpg" alt="RTSphere product catalog" loading="lazy"><div class="cap">Catalog <span class="path">/products</span></div></div>
+      <div class="shot"><img src="screenshots/dealer.jpg" alt="RTSphere dealer locator with map" loading="lazy"><div class="cap">Dealer Locator <span class="path">/dealer-locator</span></div></div>
+      <div class="shot"><img src="screenshots/maxima.jpg" alt="Maxima brand landing page" loading="lazy"><div class="cap">Brand Landing <span class="path">/maxima</span></div></div>
+      <div class="shot"><img src="screenshots/verify.jpg" alt="QR authenticity verification guide" loading="lazy"><div class="cap">Verify Guide <span class="path">/verify</span></div></div>
+    </div>
+  </section>
+
+  <!-- ENGINEERING CHALLENGES -->
+  <section class="challenges" id="challenges">
+    <div class="sec-head">
+      <div class="eyebrow">Under The Hood</div>
+      <h2>Problems I actually had to solve</h2>
+      <p>Six real engineering decisions from the build — not tutorial-grade features.</p>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge">
+        <span class="tag">SCALE</span>
+        <h3>Caught a production incident before it shipped</h3>
+        <p>
+          The QR print-sheet PDF worked perfectly in testing — then I ran the math on a full
+          <span class="metric">12,000</span>-code batch and projected a <span class="metric">~37MB</span>
+          response against Vercel's hard <span class="metric">4.5MB</span> serverless limit. Rewrote
+          the renderer from raster image embeds to true vector paths (~3x smaller, ~3x faster),
+          added a server-enforced per-request cap, and made the admin UI auto-chunk large
+          selections into multiple downloads.
+        </p>
+      </div>
+      <div class="challenge">
+        <span class="tag">SECURITY</span>
+        <h3>Made "unique" an actual guarantee, not a hope</h3>
+        <p>
+          Every verification code is a <span class="metric">256-bit</span> token
+          (<span class="metric">secrets.token_urlsafe</span>), but the real guarantee is a
+          database uniqueness constraint, not the odds of a collision. I proved it with a test
+          that forces a duplicate insert and asserts the database itself rejects it — not just
+          that the generator "probably" won't repeat.
+        </p>
+      </div>
+      <div class="challenge">
+        <span class="tag">RELIABILITY</span>
+        <h3>Diagnosed a CI failure that only happened in CI</h3>
+        <p>
+          The build started failing intermittently on <span class="metric">next/font/google</span>
+          inside GitHub Actions, while succeeding locally every single time. Rather than guess, I
+          reproduced the exact CI command locally to rule out a code bug, confirmed it was a
+          network-dependent build step, and removed the dependency entirely by self-hosting the
+          fonts — eliminating the entire failure class instead of retrying around it.
+        </p>
+      </div>
+      <div class="challenge">
+        <span class="tag">CORRECTNESS</span>
+        <h3>Found a structured-data bug search engines were silently eating</h3>
+        <p>
+          The site was emitting two separate JSON-LD entities that both claimed the same
+          <span class="metric">@id</span> — a conflict, not a merge, from Google's point of view.
+          Consolidated them into one correctly-typed <span class="metric">Organization</span> +
+          <span class="metric">LocalBusiness</span> node and verified the fix by parsing the
+          rendered output, not just eyeballing the markup.
+        </p>
+      </div>
+      <div class="challenge">
+        <span class="tag">BUG FIX</span>
+        <h3>Root-caused a session bug instead of patching the symptom</h3>
+        <p>
+          Admins were getting logged out mid-session. The actual cause: the token-refresh logic
+          treated <em>any</em> non-2xx response — including a transient 5xx — as an invalid
+          session and wiped stored credentials. Fixed it to only treat an explicit
+          <span class="metric">401</span> as invalid, so a flaky network blip no longer costs
+          someone their login.
+        </p>
+      </div>
+      <div class="challenge">
+        <span class="tag">PRECISION</span>
+        <h3>Engineered print output to the actual millimetre</h3>
+        <p>
+          The authenticity-label print sheet had to hit an exact physical spec — <span class="metric">36×53mm</span>
+          cards, <span class="metric">25</span> per A4 sheet, consistent margins — because it
+          gets printed on real label stock, not just viewed on a screen. I verified it by
+          generating a real sheet and measuring it, not by trusting the CSS.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLE -->
+  <section class="role">
+    <div class="sec-head">
+      <div class="eyebrow">My Role</div>
+      <h2>Owned it end to end, as the only engineer</h2>
+    </div>
+    <div class="role-list">
+      <div class="role-item">Frontend architecture, SSR &amp; SEO (Next.js)</div>
+      <div class="role-item">Backend API design &amp; data modeling (Django REST)</div>
+      <div class="role-item">Database schema, migrations &amp; query performance</div>
+      <div class="role-item">Authentication, sessions &amp; 2FA security</div>
+      <div class="role-item">CI/CD pipelines (GitHub Actions → Vercel)</div>
+      <div class="role-item">Production debugging &amp; incident prevention</div>
+      <div class="role-item">Cross-browser &amp; mobile QA</div>
+      <div class="role-item">Technical writing — this page included</div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <div class="stack">
+    <b>Next.js 15</b><span class="sep">·</span>React<span class="sep">·</span>TypeScript<span class="sep">·</span>Tailwind CSS v4
+    <span class="sep">//</span>
+    <b>Django REST</b><span class="sep">·</span>Python<span class="sep">·</span>PostgreSQL (Neon)<span class="sep">·</span>ReportLab
+    <span class="sep">//</span>
+    <b>Vercel</b><span class="sep">·</span>GitHub Actions<span class="sep">·</span>Vitest
+  </div>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Want the full walkthrough?</h2>
+    <p>I'm happy to go through the architecture, the production incidents, or the code itself in detail.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://rtsphere.com" target="_blank" rel="noopener noreferrer">View Live Site ↗</a>
+      <a class="btn btn-ghost" href="mailto:m.zaman.djp@gmail.com">Email Me</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/moniruzzaman-shawon-898bba418" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/moniruzzamanshawon17" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>Case study by Moniruzzaman Shawon — every detail above reflects real, shipped work.</div>
+    <div>rtsphere.com</div>
+  </footer>
+
+</div>
