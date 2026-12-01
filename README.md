@@ -2,7 +2,6 @@
 
 <img src="assets/rts-logo.png" alt="RTS logo" width="260" />
 
-# RTSphere
 
 ### E-commerce & Anti-Counterfeit Verification Platform
 
