@@ -72,6 +72,6 @@ This repo is a **portfolio showcase** only. RTSphere's actual source code is pri
 
 **Moniruzzaman Shawon**, Full-Stack Software Engineer
 
-[![Email](https://img.shields.io/badge/Email-m.zaman.djp%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:m.zaman.djp@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Moniruzzaman%20Shawon-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/moniruzzaman-shawon-898bba418)
-[![GitHub](https://img.shields.io/badge/GitHub-moniruzzamanshawon17-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/moniruzzamanshawon17)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:m.zaman.djp@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logoColor=white)](https://linkedin.com/in/moniruzzaman-shawon-898bba418)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/moniruzzamanshawon17)
